@@ -1,0 +1,437 @@
+/* =========================================================
+   ROOT VARIABLES & RESET
+   ========================================================= */
+:root {
+  --pink-light: #ffd1e3;
+  --pink-main: #ff6b9d;
+  --red-soft: #ff4d6d;
+  --purple-soft: #c792ea;
+  --white: #ffffff;
+  --glass-bg: rgba(25, 10, 24, 0.48);
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --shadow-glow: 0 12px 40px rgba(255, 77, 109, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  background-color: #1a0b1a;
+  color: var(--white);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================================
+   SCREENS & BACKGROUND
+   ========================================================= */
+.story-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.03);
+  transition: opacity 0.75s ease, transform 0.75s ease, visibility 0.75s ease;
+  z-index: 1;
+}
+
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: var(--bg-pos, center center);
+  background-repeat: no-repeat;
+  z-index: -2;
+  animation: gentleZoom 18s ease-in-out infinite alternate;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 6, 24, 0.55) 0%,
+    rgba(40, 8, 30, 0.65) 100%
+  );
+  z-index: -1;
+}
+
+.overlay-soft {
+  background: linear-gradient(
+    180deg,
+    rgba(42, 10, 38, 0.52) 0%,
+    rgba(24, 8, 28, 0.72) 100%
+  );
+}
+
+/* Final Instagram Screen */
+.instagram-screen::before {
+  background: linear-gradient(135deg, #ff7eb3 0%, #ff758c 45%, #c792ea 100%);
+  animation: none;
+}
+
+/* =========================================================
+   GLASSMORPHISM CARD & TYPOGRAPHY
+   ========================================================= */
+.glass-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem 1.6rem;
+  border-radius: 26px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  animation: cardFadeIn 0.8s ease forwards;
+}
+
+.glow-pink {
+  box-shadow: 0 0 32px rgba(255, 107, 157, 0.4),
+    0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.cursive-title {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(2.2rem, 8vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--pink-light);
+  text-shadow: 0 2px 14px rgba(255, 77, 109, 0.55);
+  margin-bottom: 1rem;
+}
+
+.sorry-hero {
+  font-size: clamp(3rem, 12vw, 4.4rem);
+  margin-bottom: 1.5rem;
+}
+
+.proposal-title {
+  font-size: clamp(2.4rem, 9vw, 3.5rem);
+  color: var(--white);
+  margin-bottom: 1.75rem;
+}
+
+.story-text {
+  font-size: clamp(0.98rem, 3.5vw, 1.12rem);
+  line-height: 1.7;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.96);
+  margin-bottom: 1.75rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.next-btn,
+.insta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.85rem 2.1rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--pink-main), var(--red-soft), var(--purple-soft));
+  background-size: 200% 200%;
+  color: var(--white);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-glow);
+  animation: gradientShift 4s ease infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.next-btn:hover,
+.insta-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.next-btn:active,
+.insta-btn:active {
+  transform: scale(0.97);
+}
+
+/* Proposal Buttons */
+.proposal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 60px;
+  flex-wrap: wrap;
+}
+
+.yes-btn,
+.no-btn {
+  padding: 0.85rem 1.8rem;
+  border: none;
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.yes-btn {
+  background: linear-gradient(135deg, #2ecc71, #1e9e56);
+  box-shadow: 0 8px 24px rgba(46, 204, 113, 0.4);
+}
+
+.yes-btn:hover {
+  transform: scale(1.07);
+}
+
+.no-btn {
+  background: linear-gradient(135deg, #ff5b6b, #c0392b);
+  box-shadow: 0 8px 24px rgba(255, 77, 109, 0.35);
+}
+
+.no-btn.playful-shake {
+  animation: playfulShake 0.35s ease;
+}
+
+.no-btn.hidden {
+  display: none;
+}
+
+.reset-no-btn {
+  margin-top: 1rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.reset-no-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.reset-no-btn.hidden {
+  display: none;
+}
+
+.no-feedback {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--pink-light);
+  min-height: 1.2em;
+}
+
+/* Instagram Screen Links */
+.instagram-card {
+  background: rgba(45, 10, 35, 0.42);
+}
+
+.insta-text-link {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--pink-light);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.insta-btn {
+  display: flex;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+/* Music Toggle Button */
+.music-btn {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(30, 10, 28, 0.6);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================================
+   FLOATING HEARTS & 3-SECOND CELEBRATION
+   ========================================================= */
+.ambient-layer,
+.celebration-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.celebration-layer {
+  z-index: 40;
+}
+
+.floating-item {
+  position: absolute;
+  bottom: -2rem;
+  user-select: none;
+  opacity: 0.78;
+  animation: floatUp linear forwards;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -80px;
+  width: 40px;
+  height: 50px;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: inset -6px -8px 12px rgba(0, 0, 0, 0.15);
+  animation: balloonRise ease-in forwards;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  width: 1.5px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateX(-50%);
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+@keyframes gentleZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(20px) rotate(16deg);
+    opacity: 0;
+  }
+}
+
+@keyframes balloonRise {
+  0% {
+    transform: translateY(0) rotate(-4deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes playfulShake {
+  0%,
+  100% {
+    transform: translateX(0) scale(var(--no-scale, 1));
+  }
+  25% {
+    transform: translateX(-6px) scale(var(--no-scale, 1));
+  }
+  75% {
+    transform: translateX(6px) scale(var(--no-scale, 1));
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .screen::before,
+  .glass-card,
+  .next-btn,
+  .insta-btn,
+  .floating-item,
+  .balloon {
+    animation: none !important;
+    transition: none !important;
+  }
+}
