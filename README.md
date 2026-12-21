@@ -4,7 +4,7 @@ A mobile-first, 7-screen romantic apology story ending with a proposal interacti
 
 ## Folder Setup
 
-Place your uploaded images in the `images/` folder with these exact names:
+Place your uploaded images with these exact names:
 - `images/photo1.jpg` — Welcome page background (`1000022693.jpg`)
 - `images/photo2.jpg` — My Feelings & Final Apology background (`1000022694.jpg`)
 - `images/photo3.jpg` — Sorry & Proposal page background (`1000022691.jpg`)
