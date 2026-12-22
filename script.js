@@ -189,20 +189,5 @@ document.addEventListener("DOMContentLoaded", () => {
       celebrationLayer.innerHTML = "";
       showScreen("page-instagram");
       celebrationRunning = false;
-    }, 3000);
-  });
-
-  // =========================================================
-  // FINAL PAGE: INSTAGRAM CONFIRMATION
-  // =========================================================
-  const instaTriggers = document.querySelectorAll(".js-insta-trigger");
-  instaTriggers.forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      const confirmed = window.confirm("I am really sorry 😞🥰🥰🥰");
-      if (confirmed) {
-        window.open(link.href, "_blank", "noopener,noreferrer");
-      }
-    });
-  });
+    }, 
 });
