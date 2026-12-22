@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "Please think again... 💗",
     "I'm really sorry, Shubhashree! 🥹",
     "One more chance? ❤️",
-    "Okay, I'll hide it for a moment..."
+    "Please give onemore chance Please say yes 🥺🥹."
   ];
 
   noBtn.addEventListener("click", () => {
